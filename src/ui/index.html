@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E.F.B.U.</title>
+<style>
+/*FONTS*/
+/*XTERMCSS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 015.5 5H9l2 2.5h7.5A2.5 2.5 0 0121 10v7.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"/></symbol>
+<symbol id="i-folderplus" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 015.5 5H9l2 2.5h7.5A2.5 2.5 0 0121 10v7.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a2 2 0 012-2h8"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M7.5 10l3 2.5-3 2.5M13 15h3.5"/></symbol>
+<symbol id="i-model" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10 3.5v3.5M14 3.5v3.5M10 17v3.5M14 17v3.5M3.5 10h3.5M3.5 14h3.5M17 10h3.5M17 14h3.5"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 18v-5a5 5 0 015-5M13 18v-5a5 5 0 015-5"/></symbol>
+</svg>
+
+<div id="app">
+  <header>
+    <div class="hl">
+      <button id="back" class="icon-btn slide" data-t="back"><svg class="i"><use href="#i-back"/></svg></button>
+      <div class="titles">
+        <div class="brand">E.F.B.U.</div>
+        <div class="tsess"><div class="tn" id="tname"></div><div class="pill sm"><i class="dot" id="tdot"></i><span id="tstat"></span></div></div>
+      </div>
+    </div>
+    <div class="hr">
+      <button id="gear" class="icon-btn" data-t="settings"><svg class="i"><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <div class="screens">
+    <section class="screen on" id="s-home">
+      <div class="col">
+        <h1 data-i="projects"></h1>
+        <p class="sub" data-i="projectsSub"></p>
+
+        <div class="cw" id="w-live"><div><div class="notice live">
+          <i class="dot run"></i>
+          <div class="nt"><b id="live-name"></b><small id="live-stat"></small></div>
+          <button class="btn primary sm" id="live-open" data-i="open"></button>
+          <button class="ib" id="live-stop" data-t="stop"><svg class="i s"><use href="#i-stop"/></svg></button>
+        </div></div></div>
+
+        <div class="cw" id="w-miss"><div><div class="notice miss">
+          <svg class="i"><use href="#i-alert"/></svg>
+          <div class="nt"><b data-i="missing"></b><small id="miss-sub"></small></div>
+          <button class="btn primary sm" id="install"><svg class="i s"><use href="#i-down"/></svg><span data-i="install"></span></button>
+        </div></div></div>
+
+        <div class="pick"><button class="btn" id="pick"><svg class="i"><use href="#i-folderplus"/></svg><span data-i="openFolder"></span></button></div>
+        <div class="plist" id="plist"></div>
+        <div class="empty" id="empty"><div class="fi"><svg class="i"><use href="#i-folder"/></svg></div><div data-i="empty"></div></div>
+        <div class="credit"><span data-i="madeBy"></span> <b id="author"></b></div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-sess">
+      <div class="toolbar">
+        <div class="seg" id="seg-view"><button data-v="chat" class="on" data-i="chat"></button><button data-v="console" data-i="console"></button></div>
+        <div class="tools">
+          <button class="chip" id="b-model" data-t="modelTip"><svg class="i s"><use href="#i-model"/></svg><span id="model-lbl" data-i="model"></span></button>
+          <button class="chip" id="b-new" data-t="newChatTip"><svg class="i s"><use href="#i-plus"/></svg><span data-i="newChat"></span></button>
+          <button class="chip" id="b-ext" data-t="extTip"><svg class="i s"><use href="#i-term"/></svg><span data-i="openConsole"></span></button>
+        </div>
+      </div>
+      <div class="stage">
+        <div id="chat" class="on"><div class="chatcol" id="chatcol"></div></div>
+        <button class="tobottom" id="tobottom" data-t="scrollDown"><svg class="i s"><use href="#i-chev"/></svg></button>
+        <div class="termcard" id="termcard"><div id="term"></div></div>
+        <div class="endveil" id="endveil"><div class="endbox">
+          <div class="badge" id="e-badge"></div>
+          <h2 id="e-title"></h2><p id="e-sub"></p>
+          <div class="row2" id="e-btns"></div>
+        </div></div>
+      </div>
+      <div class="composer" id="composer">
+        <div id="slashpop" class="slashpop" hidden></div>
+        <div class="keys"><button class="ib key" data-k="esc" data-t="keyEsc">Esc</button><button class="ib key" data-k="ctrlc" data-t="keyCtrlC">^C</button></div>
+        <textarea id="msg" rows="1" spellcheck="false" data-ph="composerPh"></textarea>
+        <button class="sendbtn" id="send" data-t="send" data-nosnd="1"><svg class="i arr"><use href="#i-up"/></svg><svg class="i sq"><use href="#i-stop"/></svg></button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<button id="askpop" class="askpop"><svg class="i s"><use href="#i-quote"/></svg><span data-i="askAbout"></span></button>
+<div id="toast" class="toast"></div>
+<div class="veil" id="dropveil"><div class="card" style="text-align:center"><div class="badge mute" style="margin:0 auto 10px"><svg class="i"><use href="#i-folderplus"/></svg></div><h2 data-i="dropT"></h2><p data-i="dropS" style="margin:0"></p></div></div>
+<div class="veil" id="models"><div class="card wide"><h2 data-i="modelsT"></h2><p id="models-sub"></p><div class="mlist" id="mlist"></div><div class="stack"><button class="btn ghost" id="models-dump" data-i="dump" hidden></button><button class="btn ghost" id="models-close" data-i="close"></button></div></div></div>
+<div class="veil" id="modal"><div class="card"><h2 id="m-title"></h2><p id="m-text"></p><div class="stack" id="m-btns"></div></div></div>
+
+<div id="sheet"><div id="panel">
+  <div class="ph"><h2 data-i="settings"></h2><button class="icon-btn" id="sheet-close" data-t="close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="tabs" id="tabs"><button data-p="look" class="on" data-i="tabLook"></button><button data-p="chat" data-i="tabChat"></button><button data-p="fb">Freebuff</button><button data-p="about" data-i="tabAbout"></button></div>
+  <div class="tabbody">
+    <div class="pane on" id="p-look">
+      <div class="sec"><label class="f" data-i="theme"></label>
+        <div class="seg" id="seg-theme"><button data-v="dark" data-i="dark"></button><button data-v="light" data-i="light"></button><button data-v="glass" data-i="glass"></button></div></div>
+      <div class="sec"><label class="f" data-i="accent"></label><div class="sws" id="sw"></div></div>
+      <div class="sec"><label class="f" data-i="language"></label>
+        <div class="seg" id="seg-lang"><button data-v="auto" data-i="auto"></button><button data-v="ru">Русский</button><button data-v="en">English</button></div></div>
+      <div class="sec"><div class="trow"><div><b data-i="sounds"></b><small data-i="soundsSub"></small></div><button class="tg" id="t-sounds"><i></i></button></div></div>
+      <div class="sec"><label class="f" data-i="volume"></label><input type="range" class="rng" id="in-vol" min="0" max="100" step="5"></div>
+      <div class="sec"><div class="trow" style="padding-top:0"><label class="f" style="margin:0" data-i="zoom"></label><button class="btn ghost sm" id="zoom-reset" data-i="reset"></button></div>
+        <input type="range" class="rng" id="in-zoom" min="60" max="200" step="5"><div class="hint"><span id="zoom-val"></span> <span data-i="zoomHint"></span></div></div>
+    </div>
+    <div class="pane" id="p-chat">
+      <div class="sec"><div class="trow" style="padding-top:0"><div><b data-i="openThoughts"></b></div><button class="tg" id="t-open"><i></i></button></div></div>
+      <div class="sec"><div class="trow" style="padding-top:0"><div><b data-i="keysBtns"></b><small data-i="keysBtnsSub"></small></div><button class="tg" id="t-keys"><i></i></button></div></div>
+      <div class="sec"><label class="f" data-i="sendKey"></label><div class="seg" id="seg-send"><button data-v="enter">Enter</button><button data-v="ctrl">Ctrl + Enter</button></div></div>
+    </div>
+    <div class="pane" id="p-fb">
+      <div class="sec"><label class="f" data-i="cmd"></label><input class="input" id="in-cmd" placeholder="freebuff" spellcheck="false" autocomplete="off"><div class="hint" id="cmd-hint"></div></div>
+      <div class="sec"><label class="f" data-i="fontSize"></label>
+        <div class="stepper"><button class="ib" id="font-dn" aria-label="-">−</button><input class="input" id="in-font" type="number" min="9" max="32" step="1"><button class="ib" id="font-up" aria-label="+">+</button></div></div>
+      <div class="sec"><label class="f" data-i="filters"></label><textarea class="input area" id="in-filters" rows="3" spellcheck="false" placeholder="sponsored&#10;^\s*Ad\b"></textarea><div class="hint" data-i="filtersHint"></div>
+        <button class="btn ghost" id="b-dump" style="margin-top:12px"><svg class="i s"><use href="#i-copy"/></svg><span data-i="dump"></span></button></div>
+    </div>
+    <div class="pane" id="p-about">
+      <div class="about"><b>E.F.B.U.</b><div>Easy FreeBuff UI</div><div class="by"><span data-i="madeBy"></span> <b id="author2"></b></div><p data-i="aboutText"></p><p data-i="privacy"></p></div>
+    </div>
+  </div>
+</div></div>
+
+<script>/*XTERMJS*/</script>
+<script>/*FITJS*/</script>
+<script>/*PARSERJS*/</script>
+<script>/*DRIVEJS*/</script>
+<script>/*SETTINGS*/</script>
+<script>/*APPJS*/</script>
+</body>
+</html>

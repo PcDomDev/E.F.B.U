@@ -1,0 +1,7 @@
+{
+  "name": "efbu",
+  "private": true,
+  "description": "Test tooling for E.F.B.U. (the app itself is Python; nothing here ships in the exe)",
+  "scripts": { "test": "node tests/parser.test.js && node tests/demo_mock_test.js && python tests/dump_html.py && node tests/ui.smoke.js && node tests/drive.test.js && node tests/ui.drive.js && python tests/chatfile_test.py" },
+  "devDependencies": { "@xterm/headless": "5.5.0", "jsdom": "^31.0.1" }
+}

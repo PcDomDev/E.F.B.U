@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+*.spec
+__pycache__/
+tests/.built.html
+EFBU.settings.json
+demo/EFBU-demo.html
